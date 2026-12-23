@@ -21,7 +21,7 @@ jobs:
           sed -i -e '/^\[app\]/a android.accept_sdk_license = True' -e '/^\[app\]/a p4a.branch = v2024.01.21' buildozer.spec
           buildozer android debug || true
           SDK=$HOME/.buildozer/android/platform/android-sdk
-          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "platform-tools" "build-tools;34.0.0" "platforms;android-31"
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "platform-tools" "build-tools;34.0.0" "platforms;android-33"
           sed -i '/^\[app\]/a android.skip_update = True' buildozer.spec
           buildozer -v android debug
       - uses: actions/upload-artifact@v4
