@@ -14,13 +14,11 @@ jobs:
           java-version: "17"
       - run: |
           sudo apt-get update
-          sudo apt-get install -y zip unzip autoconf automake libtool libltdl-dev pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev
+          sudo apt-get install -y git zip unzip autoconf automake libtool libtool-bin libltdl-dev pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev autopoint gettext
           pip install buildozer cython==0.29.36 setuptools
       - run: |
-          buildozer android debug || true
-          SDK=$HOME/.buildozer/android/platform/android-sdk
-          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;37.0.0"
-          buildozer android debug
+          sed -i '/android.accept_sdk_license/d; /^\[app\]/a android.accept_sdk_license = True' buildozer.spec
+          buildozer -v android debug
       - uses: actions/upload-artifact@v4
         with:
           name: rushi-apk
