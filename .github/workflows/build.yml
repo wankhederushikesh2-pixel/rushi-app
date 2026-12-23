@@ -17,10 +17,11 @@ jobs:
           sudo apt-get install -y git zip unzip autoconf automake libtool libtool-bin libltdl-dev pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev autopoint gettext
           pip install buildozer cython==0.29.36 setuptools
       - run: |
-          sed -i '/android.accept_sdk_license/d; /android.skip_update/d; /^\[app\]/a android.accept_sdk_license = True' buildozer.spec
+          sed -i -e '/android.accept_sdk_license/d' -e '/android.skip_update/d' -e '/p4a.branch/d' buildozer.spec
+          sed -i -e '/^\[app\]/a android.accept_sdk_license = True' -e '/^\[app\]/a p4a.branch = v2024.01.21' buildozer.spec
           buildozer android debug || true
           SDK=$HOME/.buildozer/android/platform/android-sdk
-          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "platform-tools" "build-tools;34.0.0" "platforms;android-31" "platforms;android-33" "platforms;android-34"
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "platform-tools" "build-tools;34.0.0" "platforms;android-31"
           sed -i '/^\[app\]/a android.skip_update = True' buildozer.spec
           buildozer -v android debug
       - uses: actions/upload-artifact@v4
