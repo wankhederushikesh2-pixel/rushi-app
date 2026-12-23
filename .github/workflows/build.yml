@@ -19,4 +19,9 @@ jobs:
       - run: |
           buildozer android debug || true
           SDK=$HOME/.buildozer/android/platform/android-sdk
-          yes | $
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;37.0.0"
+          buildozer android debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rushi-apk
+          path: bin/*.apk
